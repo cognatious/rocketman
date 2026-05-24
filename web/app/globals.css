@@ -55,6 +55,25 @@ select {
   flex-direction: column;
 }
 
+.electron-desktop .electron-drag {
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+
+.electron-desktop .electron-no-drag {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+.titlebar-drag {
+  flex-shrink: 0;
+  height: 28px;
+  -webkit-app-region: drag;
+  app-region: drag;
+  background: linear-gradient(180deg, #1e293b 0%, #172033 100%);
+  border-bottom: 1px solid var(--border);
+}
+
 .topbar {
   display: flex;
   align-items: center;
@@ -64,6 +83,14 @@ select {
   background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
   border-bottom: 1px solid var(--border);
   flex-wrap: wrap;
+}
+
+.shell-desktop .topbar-mac {
+  padding-left: 76px;
+}
+
+.shell-desktop .topbar-mac .brand {
+  margin-left: -8px;
 }
 
 .brand {
