@@ -6,13 +6,21 @@ import {
   nativeImage,
 } from "electron";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { spawn } from "node:child_process";
-import { ROCKET_SERVER_PORT } from "../shared/types.mjs";
-import { appRoot, serverEntry, playwrightBrowsersPath, userDataRoot } from "../shared/paths.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const isPackaged = app.isPackaged;
+const sharedDir = isPackaged
+  ? path.join(process.resourcesPath, "shared")
+  : path.join(__dirname, "..", "shared");
+
+const { ROCKET_SERVER_PORT } = await import(
+  pathToFileURL(path.join(sharedDir, "types.mjs")).href
+);
+const { appRoot, serverEntry, playwrightBrowsersPath, userDataRoot } = await import(
+  pathToFileURL(path.join(sharedDir, "paths.mjs")).href
+);
 const ROOT = isPackaged ? appRoot() : path.join(__dirname, "..");
 const APP_VERSION = app.getVersion();
 const APP_URL =

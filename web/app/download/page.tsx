@@ -67,9 +67,16 @@ export default function DownloadPage() {
               ))}
             </div>
             <p style={{ fontSize: "0.85rem", color: "var(--muted)", marginTop: 16 }}>
-              After download: open the DMG, drag <strong>Rocket Man</strong> to Applications, then launch.
-              macOS may ask you to allow the app (unsigned build) — right-click → Open the first time.
+              After download: open the DMG, drag <strong>Rocket Man</strong> to Applications.
             </p>
+            <div className="alert alert-info" style={{ marginTop: 12 }}>
+              <strong>macOS says “damaged”?</strong> Safari quarantines unsigned apps — it is not
+              actually broken. In Terminal, run:
+              <pre className="log" style={{ marginTop: 8, marginBottom: 0, fontSize: "0.8rem" }}>
+                {`xattr -cr /Applications/Rocket\\ Man.app`}
+              </pre>
+              Then open Rocket Man normally. Or right-click → Open the first time.
+            </div>
             {release.releaseUrl && (
               <p style={{ fontSize: "0.85rem" }}>
                 <a href={release.releaseUrl} target="_blank" rel="noreferrer">

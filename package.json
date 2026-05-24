@@ -1,6 +1,6 @@
 {
   "name": "rocketman",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Rocket Man — proprietary Chromium browser with Playwright RPA + E2E testing",
   "type": "module",
@@ -40,6 +40,7 @@
     },
     "files": [
       "electron/**/*",
+      "shared/**/*",
       "package.json",
       "node_modules/playwright/**/*",
       "node_modules/playwright-core/**/*"
