@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 
 const REPO = process.env.GITHUB_RELEASES_REPO ?? "cognatious/rocketman";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export async function GET() {
   try {

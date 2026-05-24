@@ -29,7 +29,7 @@ export default function DownloadPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("/api/download/latest")
+    fetch("/api/download/latest", { cache: "no-store" })
       .then((r) => r.json())
       .then((data) => setRelease(data))
       .catch(() => setRelease({ ok: false, error: "Could not load release info" }))
